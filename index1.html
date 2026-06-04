@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhool Bari 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #c94f72;
+    --blush:   #f7c0d0;
+    --deep:    #72243e;
+    --cream:   #fff8f8;
+    --mid:     #d4537e;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a0810;
+    font-family: 'Jost', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Ambient glow bg */
+  body::before {
+    content:'';
+    position:fixed;inset:0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, #4a102a 0%, #1a0810 70%);
+    z-index:0;
+  }
+
+  /* Falling petals */
+  .petal {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear infinite;
+    opacity: 0;
+    font-size: 18px;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+    6%   { opacity: 1; }
+    90%  { opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(420deg) translateX(60px); opacity: 0; }
+  }
+
+  /* Card */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: var(--cream);
+    border-radius: 32px;
+    padding: 3rem 2.5rem 2.5rem;
+    max-width: 370px;
+    width: 90vw;
+    text-align: center;
+    border: 1px solid var(--blush);
+    box-shadow: 0 0 60px rgba(201,79,114,0.25), 0 20px 60px rgba(0,0,0,0.5);
+    animation: rise 0.9s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes rise {
+    from { opacity:0; transform: translateY(40px) scale(0.95); }
+    to   { opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  /* Decorative top line */
+  .card::before {
+    content:'';
+    position:absolute;top:0;left:10%;right:10%;height:2px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+    border-radius:0 0 2px 2px;
+  }
+
+  .rose-icon {
+    font-size: 64px;
+    display: block;
+    animation: sway 3.5s ease-in-out infinite, glow 1.8s ease-in-out infinite;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 12px rgba(201,79,114,0.5));
+  }
+  @keyframes sway {
+    0%,100% { transform: translateY(0) rotate(-4deg); }
+    50%     { transform: translateY(-10px) rotate(4deg); }
+  }
+  @keyframes glow {
+    0%,100% { filter: drop-shadow(0 0 8px rgba(201,79,114,0.4)); }
+    50%     { filter: drop-shadow(0 0 22px rgba(201,79,114,0.85)); }
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--deep);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+
+  .intro {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: #b05070;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  /* Button */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 38px;
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    box-shadow: 0 6px 24px rgba(201,79,114,0.45);
+  }
+  .btn:hover { transform: scale(1.06); box-shadow: 0 10px 32px rgba(201,79,114,0.55); background: #b83d63; }
+  .btn:active { transform: scale(0.97); }
+
+  /* Message */
+  .message {
+    display: none;
+    margin-top: 2rem;
+    animation: fadein 0.8s ease both;
+  }
+  .message.show { display: block; }
+
+  @keyframes fadein {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blush), transparent);
+    margin: 0 0 1.5rem;
+  }
+
+  .envelope { font-size: 2rem; margin-bottom: 1rem; display: block; animation: bounce 1s ease 0.4s both; }
+  @keyframes bounce {
+    0%  { transform:scale(0.3); opacity:0; }
+    60% { transform:scale(1.15); opacity:1; }
+    100%{ transform:scale(1); }
+  }
+
+  .msg-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--deep);
+  }
+
+  .msg-text strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--rose);
+  }
+
+  .hearts {
+    margin-top: 1.25rem;
+    font-size: 1.3rem;
+    letter-spacing: 8px;
+    animation: heartpop 0.5s ease 0.9s both;
+  }
+  @keyframes heartpop {
+    from { opacity:0; transform:scale(0.5); }
+    to   { opacity:1; transform:scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <span class="rose-icon">🌹</span>
+  <h1>Dhool Bari</h1>
+  <p class="intro">A special message for you</p>
+
+  <button class="btn" id="openBtn" onclick="reveal()">
+    Open ❤️
+  </button>
+
+  <div class="message" id="msg">
+    <div class="divider"></div>
+    <span class="envelope">💌</span>
+    <p class="msg-text">
+      You are truly a very <strong>calm person</strong>,<br>
+      blessed with a <strong>beautiful personality</strong><br>
+      and a <strong>beautiful heart</strong>.
+    </p>
+    <div class="hearts">🫀 🫶 💗</div>
+  </div>
+</div>
+
+<script>
+  const symbols = ["🌹","🌸","🌷","💗","💕","✨","🌺","💖","🫶"];
+  const scene = document.body;
+
+  function spawnPetal() {
+    const el = document.createElement("span");
+    el.className = "petal";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 98 + "%";
+    const dur = 5 + Math.random() * 6;
+    el.style.animationDuration = dur + "s";
+    el.style.animationDelay = Math.random() * 4 + "s";
+    el.style.fontSize = 13 + Math.random() * 16 + "px";
+    scene.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 5) * 1000);
+  }
+
+  for (let i = 0; i < 8; i++) setTimeout(spawnPetal, i * 350);
+  setInterval(spawnPetal, 800);
+
+  function reveal() {
+    document.getElementById("msg").classList.add("show");
+    document.getElementById("openBtn").style.display = "none";
+    for (let i = 0; i < 18; i++) setTimeout(spawnPetal, i * 70);
+  }
+</script>
+</body>
+</html>
